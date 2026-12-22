@@ -1,4 +1,4 @@
-const V = 'life-faf6ad9609', SHELL = ['./', 'index.html', 'app.js', 'backend.js', 'config.js', 'figtree.woff2', 'fg600.woff2', 'fg700.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const V = 'life-c3ae0d4a2a', SHELL = ['./', 'index.html', 'app.js', 'backend.js', 'config.js', 'figtree.woff2', 'fg600.woff2', 'fg700.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('life-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
